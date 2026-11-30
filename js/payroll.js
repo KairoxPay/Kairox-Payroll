@@ -43,7 +43,7 @@
       2. Statutory income = gross emoluments - NIS - approved pension
       3. Education Tax on statutory income
       4. NHT on gross emoluments
-      5. PAYE on (statutory income - period threshold), 25% up to the band, 30% above
+      5. PAYE: 25% on statutory income from the period threshold up to the $6M-a-year band, 30% on statutory income above the band
     Non-taxable (exempt) allowances are paid to the employee but excluded from steps 1-5.
     Post-tax deductions (loans, voluntary) come off net pay only.
   */
@@ -77,9 +77,11 @@
     var thresholdPeriod = r.threshold / ppy;
     var bandPeriod = r.payeBand / ppy;
     var chargeable = Math.max(0, statutoryIncome - thresholdPeriod);
-    var paye;
-    if (chargeable <= bandPeriod) paye = chargeable * r.payeLower / 100;
-    else paye = bandPeriod * r.payeLower / 100 + (chargeable - bandPeriod) * r.payeHigher / 100;
+    // TAJ: 25% on statutory income between the threshold and $6,000,000 a year; 30% on statutory income ABOVE
+    // $6,000,000 a year (the band is measured on statutory income, not on income after the threshold).
+    var atLower = Math.max(0, Math.min(statutoryIncome, bandPeriod) - thresholdPeriod);
+    var atHigher = Math.max(0, statutoryIncome - Math.max(bandPeriod, thresholdPeriod));
+    var paye = atLower * r.payeLower / 100 + atHigher * r.payeHigher / 100;
     paye = ex.paye ? 0 : Math.max(0, round2(paye + payeAdjustment));
 
     var statutoryDeductions = round2(nis + edTax + nht + paye);
