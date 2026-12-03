@@ -167,7 +167,7 @@
     "leave.html": ["Record leave for someone, or approve requests from My portal.", "Weekends and public holidays are never counted as leave days."],
     "leavers.html": ["Record the last day, run their final payroll, then prepare the P45."],
     "people.html": ["Give staff a role (admin, payroll, HR, manager, viewer), and set who each employee reports to.", "An employee with a login sees only their own payslips, leave and details."],
-    "timesheets.html": ["Approve hours before payroll: only approved hours are used.", "Sundays and public holidays are paid at double time."],
+    "timesheets.html": ["Approve hours before payroll: only approved hours are used.", "Sundays and public holidays are paid at double time.", "Admins and managing directors can email a reminder to anyone who has not clocked in by a set time (Clock-in reminders)."],
     "expenses.html": ["Approve claims, then add them to payroll from the person's Pay items.", "They are paid free of tax and marked Paid when the payroll is processed."],
     "onboarding.html": ["Tick items as each new hire's paperwork is done. Green items are already on record."],
     "documents.html": ["Company documents are private to staff unless you share them to My portal."],
