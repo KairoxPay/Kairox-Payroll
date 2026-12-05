@@ -56,7 +56,7 @@ function tsRender() {
       <td class="num">${s.open ? "Yes" : ""}</td></tr>`).join("") : '<tr class="empty-row"><td colspan="4">No hours in these dates.</td></tr>';
 
   const filter = tsEl("tsFilter").value;
-  const list = tsRows.filter((r) => filter === "all" || r.status === "pending");
+  const list = tsRows.filter((r) => filter === "all" || r.status === "pending" || r.status === "open");   // "open" = still clocked in: shown so nobody seems missing
   tsEl("tsBody").innerHTML = list.length ? list.map((r) => {
     const st = TS_STATUS[r.status] || [r.status, "inherit"];
     const d = new Date(r.clock_in);
@@ -69,7 +69,7 @@ function tsRender() {
       <td class="num">${tsHours(r.minutes)}</td>
       <td><span style="color:${st[1]};font-weight:700">${st[0]}</span>${r.source === "manual" ? '<small style="display:block;color:#6f7285">Added by staff</small>' : ""}${r.note ? `<small style="display:block;color:#6f7285">${tsEsc(r.note)}</small>` : ""}</td>
       <td><button type="button" class="btn small" data-edit="${tsEsc(r.id)}">Correct</button></td></tr>`;
-  }).join("") : `<tr class="empty-row"><td colspan="8">${filter === "pending" ? "Nothing is waiting for approval." : "No entries."}</td></tr>`;
+  }).join("") : `<tr class="empty-row"><td colspan="8">${filter === "pending" ? "Nothing is waiting for approval, and nobody is clocked in." : "No entries."}</td></tr>`;
   tsEl("tsAll").checked = false;
 }
 
